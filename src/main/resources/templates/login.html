@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head}"></head>
+<body class="login">
+<main class="panel narrow">
+  <img class="emblem" alt="" src="/emblem.svg">
+  <div class="eyebrow">Кинотеатр</div>
+  <h1>Мерцание</h1>
+  <p>Плёнка заправлена. Дай свет!</p>
+  <p class="error" th:if="${param.error}">Неверный логин или пароль</p>
+  <p th:if="${param.logout}">Вы вышли из системы</p>
+  <form th:action="@{/login}" method="post" class="fields">
+    <label>Логин<input name="username" autocomplete="username" required autofocus></label>
+    <label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+    <button>Войти на смену <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+  </form>
+</main>
+</body>
+</html>

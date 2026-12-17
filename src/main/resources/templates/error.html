@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head}"></head>
+<body class="editor"><main class="panel narrow">
+  <h1 th:text="${status == 404 ? 'Запись или страница не найдена' : 'Не удалось выполнить запрос'}"></h1>
+  <a href="/">Вернуться к таблице</a>
+</main></body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кинотеатр «Мерцание»</title>
+  <link rel="icon" href="/emblem.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header th:fragment="header">
+  <div class="wrap line">
+    <a class="brand" href="/">
+      <img class="emblem" alt="" src="/emblem.svg">
+      <span>Мерцание<small>Кинотеатр</small></span>
+    </a>
+    <span class="ornament" aria-hidden="true"><i></i></span>
+    <form class="account" th:if="${true}" th:action="@{/logout}" method="post">
+      <span>admin</span><button class="light"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4v16h6 M9 12h12m-5-5 5 5-5 5"/></svg>Выйти</button>
+    </form>
+  </div>
+</header>
+</body>
+</html>

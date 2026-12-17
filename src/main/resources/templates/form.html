@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head}"></head>
+<body class="editor">
+<header th:replace="~{common :: header}"></header>
+<main class="panel narrow">
+  <div class="eyebrow">Мерцание <i></i> Зал № 03</div>
+  <h1 th:text="${id == null ? 'Добавить сеанс' : 'Изменить сеанс № ' + id}"></h1>
+  <form class="fields" th:object="${item}" th:action="@{/save(id=${id})}" method="post">
+      <label>Название фильма
+        <input type="text" th:field="*{title}" required maxlength="120">
+        <span class="error" th:errors="*{title}"></span>
+      </label>
+      <label>Киностудия
+        <input type="text" th:field="*{киностудия}" required maxlength="120">
+        <span class="error" th:errors="*{киностудия}"></span>
+      </label>
+      <label>Дата и время сеанса
+        <input type="datetime-local" th:field="*{startsAt}" required min="1000-01-01T00:00">
+        <span class="error" th:errors="*{startsAt}"></span>
+      </label>
+      <label>Всего билетов
+        <input type="number" th:field="*{tickets}" required min="1" max="2147483647">
+        <span class="error" th:errors="*{tickets}"></span>
+      </label>
+      <label>Продано билетов
+        <input type="number" th:field="*{sold}" required min="0" max="2147483647">
+        <span class="error" th:errors="*{sold}"></span>
+      </label>
+
+      <div class="buttons">
+        <button>Сохранить</button>
+        <a class="button light" href="/">Отмена</a>
+      </div>
+  </form>
+</main>
+</body>
+</html>

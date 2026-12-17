@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head}"></head>
+<body>
+<header th:replace="~{common :: header}"></header>
+<main class="wrap">
+  <div class="intro">
+    <div class="eyebrow">Нижний город <i></i> Зал № 03</div>
+    <h1>Расписание сеансов</h1>
+    <a class="button" href="/form"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16 M4 12h16"/></svg>Добавить сеанс</a>
+  </div>
+  <p class="notice" th:if="${notice}" th:text="${notice}" role="status"></p>
+  <section class="panel graph">
+    <div class="line">
+      <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18 M5 16v-6h2v6z M11 16V4h2v12z M17 16V7h2v9z"/></svg>Сеансы по дням <span class="badge" th:text="${sum} + ' за 30 дней'"></span></h2>
+      <form class="line period" action="/">
+        <input type="hidden" name="sorted" th:value="${sorted}">
+        <label for="end">Конец периода</label>
+        <input type="date" name="end" id="end" th:value="${end}" required>
+        <button class="light">Показать</button>
+      </form>
+    </div>
+    <div class="scroll">
+      <div class="chart">
+        <div th:each="day : ${days}" class="day"
+             th:title="|${#temporals.format(day.key, 'dd.MM.yyyy')} — ${day.value}|">
+          <span th:text="${day.value}" th:classappend="${day.value == 0} ? 'zero'"></span>
+          <div class="bar" th:style="|height: ${day.value * 74 / peak}px|"></div>
+          <time th:text="${#temporals.format(day.key, 'dd.MM')}"></time>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="panel registry">
+    <div class="line tools">
+      <div class="search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0z M15 15l6 6"/></svg>
+        <input title="Для поиска по точному ID введите # и номер, например #3" id="search" type="search" placeholder="Фильм, студия, дата или ID" aria-label="Поиск">
+      </div>
+      <div class="switch" aria-label="Сортировка">
+        <a th:href="@{/(sorted=true,end=${end})}" th:classappend="${sorted} ? 'active'">Дата и название ↑</a>
+        <a th:href="@{/(sorted=false,end=${end})}" th:classappend="${!sorted} ? 'active'">ID ↑</a>
+      </div>
+      <div class="count" aria-live="polite">Записей <b id="found" th:text="${rows.size()}"></b> из <span th:text="${rows.size()}"></span></div>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>ID</th><th>Фильм</th><th>Киностудия</th><th>Дата и время</th><th>Билетов</th><th>Продано</th><th>Действия</th></tr></thead>
+        <tbody>
+        <tr th:each="row : ${rows}">
+          <td data-label="ID" th:text="${row.id}"></td>
+          <td data-label="Фильм" th:text="${row.title}"></td>
+          <td data-label="Киностудия" th:text="${row.киностудия}"></td>
+          <td data-label="Дата и время" th:text="${#temporals.format(row.startsAt, 'dd.MM.yyyy HH:mm')}"></td>
+          <td data-label="Билетов" th:text="${row.tickets}"></td>
+          <td data-label="Продано" th:text="${row.sold}"></td>
+          <td data-label="Действия">
+            <div class="actions">
+              <a th:href="@{/form(id=${row.id})}"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l4 4 M3 21l5-1 13-13-4-4L4 16z"/></svg>Изменить</a>
+              <form class="remove" th:action="@{/delete/{id}(id=${row.id})}" method="post">
+                <button><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7m4-7v7"/></svg>Удалить</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="empty" th:hidden="${!rows.isEmpty()}">Пока пусто. Проверьте поиск или добавьте запись.</p>
+  </section>
+  <footer>Нижний город <i></i> Кинотеатр «Мерцание»</footer>
+</main>
+</body>
+</html>
